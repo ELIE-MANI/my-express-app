@@ -1,5 +1,7 @@
 const express = require('express');
 const dotenv = require('dotenv');
+// Added
+const exampleRoute = require("./routes/example.routes")
 
 // Load environment variables
 dotenv.config();
@@ -17,6 +19,9 @@ app.get('/', (req, res) => {
     status: 'OK'
   });
 });
+
+// Added
+app.use("/fruits", exampleRoute)
 
 // Start the server
 app.listen(PORT, () => {
